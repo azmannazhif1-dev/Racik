@@ -3,8 +3,8 @@ import { StyleSheet, Text, View } from "react-native";
 export default function Beranda() {
   return (
     <View style={styles.layar}>
-      <Text style={styles.judul}>Project tugas siap! 👋</Text>
-      <Text style={styles.keterangan}>Ganti tulisan ini sesuai aplikasi Anda: Racik, Relasi, atau Warna.</Text>
+      <Text style={styles.judul}>Dapur sudah siap, let him cook</Text>
+      <Text style={styles.keterangan}>turunkan harga ram dan laptop</Text>
     </View>
   );
 }
