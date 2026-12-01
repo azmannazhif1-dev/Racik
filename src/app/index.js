@@ -4,7 +4,7 @@ export default function Beranda() {
   return (
     <View style={styles.layar}>
       <Text style={styles.judul}>Dapur sudah siap, let him cook</Text>
-      <Text style={styles.keterangan}>turunkan harga ram dan laptop</Text>
+      <Text style={styles.keterangan}>Halo saya siap mengerjakan tugas 1 tentang resep masakan</Text>
     </View>
   );
 }
