@@ -1,10 +1,11 @@
 import { StyleSheet, Text, View } from "react-native";
+import { WARNA } from "@/constants/warna";
 
 export default function Beranda() {
   return (
     <View style={styles.layar}>
-      <Text style={styles.judul}>Dapur sudah siap, let him cook</Text>
-      <Text style={styles.keterangan}>Halo saya siap mengerjakan tugas 1 tentang resep masakan</Text>
+      <Text style={styles.sapaan}>Halo, selamat datang di Racik 👋</Text>
+      <Text style={styles.judul}>Apa yang ingin kamu masak untuk keluargamu hari ini?</Text>
     </View>
   );
 }
@@ -12,17 +13,17 @@ export default function Beranda() {
 const styles = StyleSheet.create({
   layar: {
     flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    padding: 24,
+    padding: 16,
+  },
+  sapaan: {
+    fontSize: 14,
+    color: WARNA.teksRedup,
   },
   judul: {
-    fontSize: 24,
+    fontSize: 22,
     fontWeight: "bold",
-    marginBottom: 8,
-  },
-  keterangan: {
-    fontSize: 16,
-    textAlign: "center",
+    color: WARNA.teks,
+    marginTop: 4,
+    marginBottom: 16,
   },
 });
