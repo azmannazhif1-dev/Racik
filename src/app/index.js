@@ -1,4 +1,5 @@
 import { Image, StyleSheet, Text, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { WARNA } from "@/constants/warna";
 import { DAFTAR_RESEP } from "@/data/resep";
 
@@ -21,6 +22,16 @@ export default function Beranda() {
             {resep.name}
           </Text>
           <Text style={styles.kesulitan}>{resep.difficulty}</Text>
+          <View style={styles.baris}>
+            <View style={styles.waktu}>
+              <Ionicons name="time-outline" size={14} color={WARNA.utama} />
+              <Text style={styles.teksWaktu}>{resep.prepTimeMinutes + resep.cookTimeMinutes} menit</Text>
+            </View>
+            <View style={styles.rating}>
+              <Ionicons name="star" size={14} color={WARNA.bintang} />
+              <Text style={styles.teksRating}>{resep.rating.toFixed(1)}</Text>
+            </View>
+          </View>
         </View>
       </View>
     </View>
@@ -76,6 +87,31 @@ const styles = StyleSheet.create({
     color: WARNA.teks,
     lineHeight: 18,
     minHeight: 36,
+  },
+  baris: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginTop: 4,
+  },
+  waktu: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+  },
+  teksWaktu: {
+    fontSize: 13,
+    fontWeight: "bold",
+    color: WARNA.utama,
+  },
+  rating: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 2,
+  },
+  teksRating: {
+    fontSize: 12,
+    color: WARNA.teksRedup,
   },
   kesulitan: {
     fontSize: 12,
