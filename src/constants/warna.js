@@ -11,4 +11,8 @@ export const WARNA = {
   garis: "#EEE2D3", // garis tepi
   bintang: "#F5A524", // ikon bintang rating
   favorit: "#E5484D", // ikon hati
+  mudah: "#2E7D32", // hijau untuk label Easy
+  mudahMuda: "#E6F4E7", // latar hijau muda label Easy
+  sedang: "#B26A00", // oranye tua untuk label Medium
+  sedangMuda: "#FFF1D6", // latar kuning muda label Medium  
 };

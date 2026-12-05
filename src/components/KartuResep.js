@@ -1,7 +1,16 @@
 import { Image, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { WARNA } from "@/constants/warna";
+
+function tingkatKesulitan(kesulitan) {
+  if (kesulitan === "Easy") {
+    return { teks: WARNA.mudah, latar: WARNA.mudahMuda };
+  }
+  return { teks: WARNA.sedang, latar: WARNA.sedangMuda };
+}
+
 export default function KartuResep({ resep }) {
+  const warna = tingkatKesulitan(resep.difficulty);
   return (
     <View style={styles.kartu}>
       <View style={styles.wadahGambar}>
@@ -14,7 +23,7 @@ export default function KartuResep({ resep }) {
         <Text style={styles.nama} numberOfLines={2}>
           {resep.name}
         </Text>
-        <Text style={styles.kesulitan}>{resep.difficulty}</Text>
+
         <View style={styles.baris}>
           <View style={styles.waktu}>
             <Ionicons name="time-outline" size={14} color={WARNA.utama} />
@@ -25,6 +34,7 @@ export default function KartuResep({ resep }) {
             <Text style={styles.teksRating}>{resep.rating.toFixed(1)}</Text>
           </View>
         </View>
+        <Text style={[styles.kesulitan, { color: warna.teks, backgroundColor: warna.latar }]}>{resep.difficulty}</Text>
       </View>
     </View>
   );
@@ -65,8 +75,13 @@ const styles = StyleSheet.create({
     minHeight: 36,
   },
   kesulitan: {
-    fontSize: 12,
-    color: WARNA.teksRedup,
+    alignSelf: "flex-start",
+    fontSize: 11,
+    fontWeight: "bold",
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 8,
+    overflow: "hidden",
   },
   baris: {
     flexDirection: "row",
