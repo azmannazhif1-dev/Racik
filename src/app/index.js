@@ -6,9 +6,13 @@ import KartuResep from "@/components/KartuResep";
 import { useState } from "react";
 
 export default function Beranda() {
-  // Daftar id resep yang disimpan pengguna untuk dicoba nanti
+  // Daftar id resep yang disimpan pengguna
   const [tersimpan, setTersimpan] = useState([]);
   const [kataKunci, setKataKunci] = useState("");
+  const [kesulitanAktif, setKesulitanAktif] = useState("Semua");
+
+  // Pilihan tombol filter: "Semua" ditambah tingkat kesulitan unik dari data
+  const daftarKesulitan = ["Semua", ...new Set(DAFTAR_RESEP.map((resep) => resep.difficulty))];
 
   // Simpan resep jika belum ada di daftar, batalkan jika sudah tersimpan
   function simpanResep(idResep) {
@@ -16,7 +20,11 @@ export default function Beranda() {
     setTersimpan(sudahTersimpan ? tersimpan.filter((id) => id !== idResep) : [...tersimpan, idResep]);
   }
   const kata = kataKunci.toLowerCase();
-  const resepTampil = DAFTAR_RESEP.filter((resep) => resep.name.toLowerCase().includes(kata) || resep.cuisine.toLowerCase().includes(kata));
+  const resepTampil = DAFTAR_RESEP.filter((resep) => {
+    const cocokKata = resep.name.toLowerCase().includes(kata) || resep.cuisine.toLowerCase().includes(kata);
+    const cocokKesulitan = kesulitanAktif === "Semua" || resep.difficulty === kesulitanAktif;
+    return cocokKata && cocokKesulitan;
+  });
   return (
     <View style={styles.layar}>
       <View style={styles.kepala}>
@@ -30,6 +38,16 @@ export default function Beranda() {
               <Ionicons name="close-circle" size={20} color={WARNA.teksRedup} />
             </Pressable>
           )}
+        </View>
+        <View style={styles.barisFilter}>
+          {daftarKesulitan.map((pilihan) => {
+            const aktif = pilihan === kesulitanAktif;
+            return (
+              <Pressable key={pilihan} style={[styles.tombolFilter, aktif && styles.tombolFilterAktif]} onPress={() => setKesulitanAktif(pilihan)}>
+                <Text style={[styles.teksFilter, aktif && styles.teksFilterAktif]}>{pilihan}</Text>
+              </Pressable>
+            );
+          })}
         </View>
         <Text style={styles.jumlah}>{resepTampil.length} resep ditemukan</Text>
       </View>
@@ -80,6 +98,31 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: WARNA.garis,
     paddingHorizontal: 12,
+  },
+  barisFilter: {
+    flexDirection: "row",
+    gap: 8,
+    marginTop: 12,
+  },
+  tombolFilter: {
+    paddingHorizontal: 16,
+    paddingVertical: 6,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: WARNA.garis,
+    backgroundColor: WARNA.kartu,
+  },
+  tombolFilterAktif: {
+    backgroundColor: WARNA.utama,
+    borderColor: WARNA.utama,
+  },
+  teksFilter: {
+    fontSize: 13,
+    color: WARNA.teksRedup,
+  },
+  teksFilterAktif: {
+    color: WARNA.kartu,
+    fontWeight: "bold",
   },
   jumlah: {
     fontSize: 13,
