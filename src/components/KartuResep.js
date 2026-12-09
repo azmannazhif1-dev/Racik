@@ -1,4 +1,4 @@
-import { Image, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { WARNA } from "@/constants/warna";
 
@@ -9,12 +9,15 @@ function tingkatKesulitan(kesulitan) {
   return { teks: WARNA.sedang, latar: WARNA.sedangMuda };
 }
 
-export default function KartuResep({ resep }) {
+export default function KartuResep({ resep, disimpan, onSimpan }) {
   const warna = tingkatKesulitan(resep.difficulty);
   return (
     <View style={styles.kartu}>
       <View style={styles.wadahGambar}>
         <Image source={{ uri: resep.image }} style={styles.gambar} resizeMode="cover" />
+        <Pressable style={[styles.tombolSimpan, disimpan && styles.tombolSimpanAktif]} onPress={onSimpan} hitSlop={8}>
+          <Ionicons name={disimpan ? "bookmark" : "bookmark-outline"} size={18} color={disimpan ? WARNA.kartu : WARNA.utama} />
+        </Pressable>
       </View>
       <View style={styles.info}>
         <Text style={styles.asal} numberOfLines={1}>
@@ -56,6 +59,21 @@ const styles = StyleSheet.create({
   gambar: {
     width: "100%",
     aspectRatio: 1,
+  },
+  tombolSimpan: {
+    position: "absolute",
+    top: 8,
+    right: 8,
+    width: 32,
+    height: 32,
+    borderRadius: 10,
+    backgroundColor: WARNA.kartu,
+    alignItems: "center",
+    justifyContent: "center",
+    boxShadow: "0px 1px 4px rgba(0, 0, 0, 0.12)",
+  },
+  tombolSimpanAktif: {
+    backgroundColor: WARNA.utama,
   },
   info: {
     padding: 12,
