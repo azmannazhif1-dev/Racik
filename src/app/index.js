@@ -31,6 +31,7 @@ export default function Beranda() {
             </Pressable>
           )}
         </View>
+        <Text style={styles.jumlah}>{resepTampil.length} resep ditemukan</Text>
       </View>
       <FlatList
         data={resepTampil}
@@ -79,6 +80,12 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: WARNA.garis,
     paddingHorizontal: 12,
+  },
+  jumlah: {
+    fontSize: 13,
+    color: WARNA.teksRedup,
+    marginTop: 12,
+    marginBottom: 12,
   },
   inputCari: {
     flex: 1,
