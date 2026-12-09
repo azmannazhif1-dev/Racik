@@ -1,4 +1,4 @@
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { FlatList, StyleSheet, Text, View } from "react-native";
 import { WARNA } from "@/constants/warna";
 import { DAFTAR_RESEP } from "@/data/resep";
 import KartuResep from "@/components/KartuResep";
@@ -15,15 +15,20 @@ export default function Beranda() {
   }
 
   return (
-    <ScrollView style={styles.layar} contentContainerStyle={styles.isi}>
-      <Text style={styles.sapaan}>Halo, selamat datang di Racik 👋</Text>
-      <Text style={styles.judul}>Kamu mau masak apa untuk keluargamu hari ini?</Text>
-      <View style={styles.grid}>
-        {DAFTAR_RESEP.map((resep) => (
-          <KartuResep key={resep.id} resep={resep} disimpan={tersimpan.includes(resep.id)} onSimpan={() => simpanResep(resep.id)} />
-        ))}
+    <View style={styles.layar}>
+      <View style={styles.kepala}>
+        <Text style={styles.sapaan}>Halo, selamat datang di Racik 👋</Text>
+        <Text style={styles.judul}>Kamu mau masak apa untuk keluargamu hari ini?</Text>
       </View>
-    </ScrollView>
+      <FlatList
+        data={DAFTAR_RESEP}
+        keyExtractor={(resep) => resep.id.toString()}
+        numColumns={2}
+        columnWrapperStyle={styles.barisKolom}
+        contentContainerStyle={styles.isiDaftar}
+        renderItem={({ item }) => <KartuResep resep={item} disimpan={tersimpan.includes(item.id)} onSimpan={() => simpanResep(item.id)} />}
+      />
+    </View>
   );
 }
 
@@ -31,8 +36,9 @@ const styles = StyleSheet.create({
   layar: {
     flex: 1,
   },
-  isi: {
-    padding: 16,
+  kepala: {
+    paddingHorizontal: 16,
+    paddingTop: 16,
   },
   sapaan: {
     fontSize: 14,
@@ -45,9 +51,10 @@ const styles = StyleSheet.create({
     marginTop: 4,
     marginBottom: 16,
   },
-  grid: {
-    flexDirection: "row",
-    flexWrap: "wrap",
+  isiDaftar: {
+    paddingHorizontal: 16,
+  },
+  barisKolom: {
     justifyContent: "space-between",
   },
 });
